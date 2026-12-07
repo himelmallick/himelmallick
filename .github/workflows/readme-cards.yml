@@ -1,0 +1,79 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=himelmallick&hide=prs,issues,contribs&show_icons=true
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: MaAsLin2
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=biobakery&repo=maaslin2&show_owner=true
+          path: profile/pin-maaslin2.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: MelonnPan
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=biobakery&repo=melonnpan&show_owner=true
+          path: profile/pin-melonnpan.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tweedieverse
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=himelmallick&repo=tweedieverse&show_owner=true
+          path: profile/pin-tweedieverse.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: IntegratedLearner
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=himelmallick&repo=IntegratedLearner&show_owner=true
+          path: profile/pin-integratedlearner.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commingle
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=himelmallick&repo=commingle&show_owner=true
+          path: profile/pin-commingle.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: TweedSpot
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=himelmallick&repo=tweedspot&show_owner=true
+          path: profile/pin-tweedspot.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Update README cards" || exit 0
+          git push
